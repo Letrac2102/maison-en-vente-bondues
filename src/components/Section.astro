@@ -1,0 +1,20 @@
+---
+interface Props {
+  id?: string;
+  theme?: 'dark' | 'light';
+  class?: string;
+}
+
+const { id, theme = 'dark', class: className = '' } = Astro.props;
+
+const themeClasses =
+  theme === 'dark'
+    ? 'bg-anthracite text-creme border-creme/15'
+    : 'bg-creme text-anthracite border-anthracite/15';
+---
+
+<section id={id} class={`py-24 lg:py-32 ${themeClasses} ${className}`}>
+  <div class="max-w-7xl mx-auto px-6">
+    <slot />
+  </div>
+</section>

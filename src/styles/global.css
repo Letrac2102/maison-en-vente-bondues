@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-anthracite: #36454F;
+  --color-creme: #F8F7F4;
+  --color-or: #C69C6D;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "Satoshi", sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-anthracite);
+    color: var(--color-creme);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+
+  h1 {
+    font-weight: 700;
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-weight: 700;
+    font-size: clamp(1.875rem, 4vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  h3 {
+    font-weight: 500;
+    font-size: clamp(1.375rem, 2.5vw, 2rem);
+    line-height: 1.25;
+  }
+}

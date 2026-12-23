@@ -1,16 +1,523 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import Section from '../components/Section.astro';
+
+const photos = [
+  { src: '/images/sejour-1.jpg', titre: 'Séjour' },
+  { src: '/images/sejour-2.jpg', titre: 'Séjour' },
+  { src: '/images/cuisine-1.jpg', titre: 'Cuisine' },
+  { src: '/images/cuisine-2.jpg', titre: 'Cuisine' },
+  { src: '/images/cuisine-3.jpg', titre: 'Cuisine' },
+  { src: '/images/chambre1-1.jpg', titre: 'Suite parentale' },
+  { src: '/images/chambre1-2.jpg', titre: 'Suite parentale' },
+  { src: '/images/sdd-1.jpg', titre: 'Suite parentale' },
+  { src: '/images/sdd-2.jpg', titre: 'Suite parentale' },
+  { src: '/images/chambre2-1.jpg', titre: 'Chambre 2' },
+  { src: '/images/chambre2-2.jpg', titre: 'Chambre 2' },
+  { src: '/images/chambre3-1.jpg', titre: 'Chambre 3' },
+  { src: '/images/chambre3-2.jpg', titre: 'Chambre 3' },
+  { src: '/images/chambre4-1.jpg', titre: 'Chambre 4 / Bureau' },
+  { src: '/images/chambre4-2.jpg', titre: 'Chambre 4 / Bureau' },
+  { src: '/images/façade-1.jpg', titre: 'Façade de la maison' },
+  { src: '/images/façade-2.jpg', titre: 'Façade depuis le jardin' },
+];
+
+const ficheTechnique = [
+  { critere: 'Type de bien', valeur: 'Maison semi-individuelle familiale' },
+  { critere: 'Localisation', valeur: 'Bondues (59910) — Secteur résidentiel calme — en impasse' },
+  { critere: 'Année de construction', valeur: '1996 (totalement rénovée)' },
+  { critere: 'Surface habitable', valeur: '101 m² (136 m² au sol)' },
+  { critere: 'Surface du terrain', valeur: '382 m² clos et arboré' },
+  { critere: 'Nombre de pièces / chambres', valeur: '5 pièces dont 4 chambres' },
+  { critere: 'Performance énergétique (DPE)', valeur: 'Classe C (135 kWh/m²/an) — GES : C' },
+  { critere: 'Chauffage', valeur: 'Chaudière gaz à condensation' },
+  { critere: 'Coût des énergies', valeur: 'environ 2 250 € / an électricité et gaz confondus' },
+  { critere: 'Isolation', valeur: '30cm de ouate de cellulose dans les combles' },
+  { critere: 'Menuiseries extérieures', valeur: 'Menuiseries mixtes alu/bois avec double vitrage' },
+  { critere: 'Extérieur', valeur: 'Terrasse avec store banne électrique 5,5 m x 3,5 m' },
+  { critere: 'Jardin', valeur: 'Jardin paysager exposé sud-ouest avec abri de jardin de 10m²' },
+  { critere: 'Stationnement', valeur: 'Garage fermé 1 voiture + 2 places privatives + parking public à 30 m' },
+  { critere: 'Taxe foncière', valeur: 'environ 1 060 €' },
+];
+
+const pieces = [
+  {
+    nom: 'Pièce de vie (Séjour / Salle à manger)',
+    surface: 'env. 40 m²',
+    atouts: 'Double exposition, larges baies vitrées ouvrant sur la terrasse, parquet chêne massif, poêle à bois.',
+  },
+  {
+    nom: 'Cuisine équipée',
+    surface: 'env. 10 m²',
+    atouts: 'Electroménager intégré, accès direct au jardin et au garage.',
+  },
+  {
+    nom: 'Suite parentale (Étage)',
+    surface: '14 m²',
+    atouts: 'Salle d’eau privative avec lavabo et douche.',
+  },
+  {
+    nom: 'Chambres 2 & 3 (Étage)',
+    surface: '14 et 11,5 m²',
+    atouts: 'Spacieuses et avec rangements intégrés.',
+  },
+   {
+    nom: 'Chambres 4 (Étage)',
+    surface: '9 m²',
+    atouts: 'Idéale pour une chambre d’enfant ou un bureau.',
+  },
+  {
+    nom: 'Garage / Buanderie',
+    surface: '16,5 m²',
+    atouts: 'Attentes lave-linge / sèche-linge.',
+  },
+];
+
+const quartier = [
+  {
+    categorie: 'Écoles',
+    detail: `Écoles privées Sainte-Marie / Saint-Joseph à 200 m
+    Écoles publiques Maxence Van der Meersch à 700 m
+    La Croix Blanche et le Collège de Marcq accessibles rapidement avec les bus`,
+  },
+  {
+    categorie: 'Commerces & Services',
+    detail: `Boulangerie, pharmacie, supermarché de proximité et marché hebdomadaire accessibles en 4 min à vélo ou 8/10 min à pied.
+    Nombreux médecins généralistes et spécialistes à proximité immédiate.`,
+  },
+  {
+    categorie: 'Transports & Accès',
+    detail: `Arrêt de bus à 3 min à pied desservant le centre de Lille
+    Accès rapide à l'A22 ou l'A25 via la D917, gares de Lille à 18 min en voiture.`,
+  },
+  {
+    categorie: 'Loisirs & Cadre de vie',
+    detail: `Proximité immédiate du Golf de Bondues, des sentiers pédestres du parc du Septentrion et des infrastructures sportives.
+    L'impression de vivre à la campagne avec tous les avantages de la ville à portée de main.`,
+  },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Maison coup de cœur - Bondues | Vente de particuliers à particuliers">
+  <!-- NAVIGATION -->
+  <header class="bg-anthracite text-creme border-b border-creme/15 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+      <a href="#" class="font-display font-bold tracking-wider uppercase text-sm">
+        Maison coup de cœur <span class="text-or">— Bondues</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-creme/85">
+        <a href="#presentation" class="hover:text-or transition-colors">Présentation</a>
+        <a href="#plans" class="hover:text-or transition-colors">Plans</a>
+        <a href="#photos" class="hover:text-or transition-colors">Photos</a>
+        <a href="#fiche-technique" class="hover:text-or transition-colors">Fiche Technique</a>
+        <a href="#pieces" class="hover:text-or transition-colors">Pièces</a>
+        <a href="#quartier" class="hover:text-or transition-colors">Quartier</a>
+      </nav>
+      <h2>
+        470 000 €
+      </h2>
+    </div>
+  </header>
+
+  <!-- BANDEAU D'ACCUEIL (HERO) -->
+  <section class="relative bg-anthracite text-creme border-b border-creme/15">
+    <div class="max-w-7xl mx-auto px-6 py-16 lg:py-24 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 space-y-6">
+        <p class="text-or font-medium text-xs uppercase tracking-[0.12em]">
+          Vente de particuliers à particuliers
+        </p>
+        <h1>Maison coup de cœur - Bondues</h1>
+        <p class="text-creme/80 max-w-[55ch]">
+          Une maison familiale lumineuse de 131,5 m² (101 m² habitable loi Carrez) avec jardin arboré plein sud, nichée au calme absolu dans l’un des secteurs les plus recherchés de Bondues.
+        </p>
+        <div class="pt-4 flex flex-wrap items-center gap-6">
+          <a
+            href="#photos"
+            class="bg-or text-anthracite font-medium text-sm px-7 py-3.5 hover:opacity-90 transition-opacity"
+          >
+            Découvrir les photos
+          </a>
+          <a
+            href="#fiche-technique"
+            class="text-creme text-sm font-medium border-b border-or pb-1 hover:text-or transition-colors"
+          >
+            Consulter la fiche technique
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <button
+          type="button"
+          data-lightbox-src="/images/maison-hero.jpg"
+          data-lightbox-caption="Façade et jardin — Maison coup de cœur à Bondues"
+          data-lightbox-bg="dark"
+          class="group block w-full text-left border border-creme/15 overflow-hidden aspect-[4/3] cursor-zoom-in relative"
+          aria-label="Agrandir la photo principale"
+        >
+          <img
+            src="/images/maison-hero.jpg"
+            alt="Façade et jardin de la maison à vendre à Bondues"
+            class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+          />
+          <span class="absolute bottom-3 right-3 bg-anthracite/90 text-creme border border-creme/20 px-3 py-1 text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+            Agrandir
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1 : PRÉSENTATION -->
+  <Section id="presentation" theme="light" class="border-b border-anthracite/15">
+    <div class="grid lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-5">
+        <p class="text-xs font-medium uppercase tracking-[0.1em] opacity-70 mb-3">01 — Présentation</p>
+        <h2>Un cadre de vie serein aux portes de Lille.</h2>
+      </div>
+      <div class="lg:col-span-7 space-y-6 max-w-[65ch]">
+        <p>
+          Située dans une allée résidentielle paisible de Bondues, cette maison semi-individuelle séduit immédiatement par ses volumes généreux et sa décoration actuelle. Sa luminosité naturelle tout au long de la journée et la qualité de ses matériaux participent au sentiment de confort et de bien-être. Pensée pour une vie de famille harmonieuse, elle offre une circulation fluide entre les espaces de réception ouverts sur le jardin et l’espace nuit à l’étage.
+        </p>
+        <p>
+          Entièrement entretenue et rénovée avec soin, elle ne nécessite aucun travaux : vous n’aurez plus qu’à poser vos meubles et vos valises ! La vente s’effectue directement entre particuliers, sans frais d’agence.
+        </p>
+        <p>
+          La construction de la maison est totalement indépendante de la maison voisine. Deux dalles béton séparées et un double mur de séparation garantissent une isolation phonique et thermique optimale. La maison est donc plus une individuelle accolée qu'une maison mitoyenne !
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- SECTION 2 : PLANS (RDC & ÉTAGE CÔTE À CÔTE) -->
+  <Section id="plans" theme="dark" class="border-b border-creme/15">
+    <div class="mb-14 flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-2xl">
+        <p class="text-or text-xs font-medium uppercase tracking-[0.1em] mb-3">02 — Distribution des espaces</p>
+        <h2>Plans du rez-de-chaussée et de l’étage</h2>
+      </div>
+      <p class="text-xs text-creme/70 uppercase tracking-wider">Cliquez sur un plan pour l’agrandir</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-10">
+      <div class="space-y-4">
+        <button
+          type="button"
+          data-lightbox-src="/images/plan-rdc.png"
+          data-lightbox-caption="Plan du rez-de-chaussée (71 m²)"
+          data-lightbox-bg="light"
+          class="group relative w-full border border-creme/15 bg-creme p-4 aspect-[4/3] flex items-center justify-center cursor-zoom-in overflow-hidden"
+          aria-label="Agrandir le plan du rez-de-chaussée"
+        >
+          <img
+            src="/images/plan-rdc.png"
+            alt="Plan du rez-de-chaussée"
+            class="max-h-full max-w-full object-contain group-hover:scale-[1.02] transition-transform duration-500"
+          />
+          <span class="absolute bottom-3 right-3 bg-anthracite text-creme px-3 py-1 text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+            Agrandir le plan
+          </span>
+        </button>
+        <div class="flex items-baseline justify-between border-b border-creme/15 pb-3">
+          <h3>Rez-de-chaussée</h3>
+          <span class="text-or text-sm font-medium">60,5 m²</span>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <button
+          type="button"
+          data-lightbox-src="/images/plan-etage.png"
+          data-lightbox-caption="Plan de l’étage (73 m²)"
+          data-lightbox-bg="light"
+          class="group relative w-full border border-creme/15 bg-creme p-4 aspect-[4/3] flex items-center justify-center cursor-zoom-in overflow-hidden"
+          aria-label="Agrandir le plan de l'étage"
+        >
+          <img
+            src="/images/plan-etage.png"
+            alt="Plan de l'étage"
+            class="max-h-full max-w-full object-contain group-hover:scale-[1.02] transition-transform duration-500"
+          />
+          <span class="absolute bottom-3 right-3 bg-anthracite text-creme px-3 py-1 text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+            Agrandir le plan
+          </span>
+        </button>
+        <div class="flex items-baseline justify-between border-b border-creme/15 pb-3">
+          <h3>Étage</h3>
+          <span class="text-or text-sm font-medium">73 m²</span>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- SECTION 3 : GALERIE PHOTOS -->
+  <Section id="photos" theme="light" class="border-b border-anthracite/15">
+    <div class="mb-14 flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-2xl">
+        <p class="text-xs font-medium uppercase tracking-[0.1em] opacity-70 mb-3">03 — Visite en images</p>
+        <h2>Galerie des pièces</h2>
+      </div>
+      <p class="text-xs opacity-70 uppercase tracking-wider">Cliquez sur une photo pour l’afficher en plein écran</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-10">
+      {photos.map((photo, index) => (
+        <figure class="space-y-3">
+          <button
+            type="button"
+            data-lightbox-src={photo.src}
+            data-lightbox-caption={photo.titre}
+            data-lightbox-bg="dark"
+            class="group relative block w-full border border-anthracite/15 overflow-hidden aspect-[16/10] cursor-zoom-in"
+            aria-label={`Agrandir la photo : ${photo.titre}`}
+          >
+            <img
+              src={photo.src}
+              alt={photo.titre}
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+            />
+            <span class="absolute bottom-3 right-3 bg-anthracite/90 text-creme border border-creme/20 px-3 py-1 text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+              Plein écran
+            </span>
+          </button>
+          <figcaption class="flex items-center justify-between text-sm font-medium border-b border-anthracite/15 pb-2">
+            <span>{photo.titre}</span>
+            <span class="opacity-60">0{index + 1}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </Section>
+
+  <!-- SECTION 4 : FICHE TECHNIQUE (TABLEAU) -->
+  <Section id="fiche-technique" theme="dark" class="border-b border-creme/15">
+    <div class="mb-14 max-w-2xl">
+      <p class="text-or text-xs font-medium uppercase tracking-[0.1em] mb-3">04 — Caractéristiques</p>
+      <h2>Fiche technique</h2>
+    </div>
+
+    <div class="overflow-x-auto border-t border-creme/15">
+      <table class="w-full text-left border-collapse">
+        <tbody>
+          {ficheTechnique.map((ligne) => (
+            <tr class="border-b border-creme/15">
+              <th scope="row" class="py-5 pr-6 font-medium text-creme/75 w-1/3 align-top">
+                {ligne.critere}
+              </th>
+              <td class="py-5 text-creme align-top">
+                {ligne.valeur}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </Section>
+
+  <!-- SECTION 5 : PIÈCES (TABLEAU) -->
+  <Section id="pieces" theme="light" class="border-b border-anthracite/15">
+    <div class="mb-14 max-w-2xl">
+      <p class="text-xs font-medium uppercase tracking-[0.1em] opacity-70 mb-3">05 — Détail des volumes</p>
+      <h2>Atouts pièce par pièce</h2>
+    </div>
+
+    <div class="overflow-x-auto border-t border-anthracite/15">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-anthracite/15 text-xs uppercase tracking-wider opacity-70">
+            <th scope="col" class="py-4 pr-6 font-medium w-1/3">Pièce</th>
+            <th scope="col" class="py-4 pr-6 font-medium w-28">Surface</th>
+            <th scope="col" class="py-4 font-medium">Points forts &amp; Prestations</th>
+          </tr>
+        </thead>
+        <tbody>
+          {pieces.map((piece) => (
+            <tr class="border-b border-anthracite/15">
+              <th scope="row" class="py-5 pr-6 font-medium align-top">
+                {piece.nom}
+              </th>
+              <td class="py-5 pr-6 opacity-80 align-top whitespace-nowrap">
+                {piece.surface}
+              </td>
+              <td class="py-5 align-top">
+                {piece.atouts}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </Section>
+
+  <!-- SECTION 6 : QUARTIER ET COMMODITÉS (TABLEAU) -->
+  <Section id="quartier" theme="dark" class="border-b border-creme/15">
+    <div class="mb-14 max-w-2xl">
+      <p class="text-or text-xs font-medium uppercase tracking-[0.1em] mb-3">06 — Environnement</p>
+      <h2>Quartier et commodités</h2>
+    </div>
+
+    <div class="overflow-x-auto border-t border-creme/15">
+      <table class="w-full text-left border-collapse">
+        <tbody>
+          {quartier.map((item) => (
+            <tr class="border-b border-creme/15">
+              <th scope="row" class="py-5 pr-6 font-medium text-creme/75 w-1/3 align-top">
+                {item.categorie}
+              </th>
+              <td class="py-5 text-creme align-top whitespace-pre-line">
+                {item.detail}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </Section>
+
+  <!-- CONTACT & FOOTER -->
+  <footer id="contact" class="bg-anthracite text-creme py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="max-w-2xl space-y-6 pb-16 border-b border-creme/15">
+        <p class="text-or text-xs font-medium uppercase tracking-[0.1em]">Prix de vente :</p>
+        <h2>470 000 €</h2>
+        <p class="text-creme/80">
+          Vente sans frais d’agence — Dossier complet et diagnostics disponibles lors de la visite.
+        </p>
+      </div>
+
+      <div class="pt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-creme/60">
+        <span>Maison coup de cœur — Bondues (59910)</span>
+        <span>Vente de particuliers à particuliers</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- VISIONNEUSE PLEIN ÉCRAN (LIGHTBOX) -->
+  <div
+    id="lightbox"
+    class="fixed inset-0 z-50 hidden bg-anthracite/95 text-creme flex-col justify-between p-6 md:p-10"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-caption"
+  >
+    <div class="flex items-center justify-between border-b border-creme/15 pb-4">
+      <p id="lightbox-caption" class="font-display font-medium text-base md:text-lg text-creme"></p>
+      <div class="flex items-center gap-4">
+        <span id="lightbox-counter" class="text-xs text-or font-medium tracking-wider"></span>
+        <button
+          type="button"
+          id="lightbox-close"
+          class="border border-creme/30 px-4 py-1.5 text-xs uppercase tracking-wider font-medium hover:border-or hover:text-or transition-colors cursor-pointer"
+        >
+          Fermer (Échap)
+        </button>
+      </div>
+    </div>
+
+    <div class="relative flex-1 flex items-center justify-center my-6 overflow-hidden">
+      <button
+        type="button"
+        id="lightbox-prev"
+        class="absolute left-0 z-10 bg-anthracite/90 border border-creme/25 px-4 py-3 text-sm font-medium hover:border-or hover:text-or transition-colors cursor-pointer"
+        aria-label="Image précédente"
+      >
+        ←
+      </button>
+
+      <div id="lightbox-frame" class="max-h-full max-w-full flex items-center justify-center p-2">
+        <img
+          id="lightbox-img"
+          src=""
+          alt=""
+          class="max-h-[75vh] max-w-[85vw] object-contain border border-creme/15"
+        />
+      </div>
+
+      <button
+        type="button"
+        id="lightbox-next"
+        class="absolute right-0 z-10 bg-anthracite/90 border border-creme/25 px-4 py-3 text-sm font-medium hover:border-or hover:text-or transition-colors cursor-pointer"
+        aria-label="Image suivante"
+      >
+        →
+      </button>
+    </div>
+
+    <div class="text-center text-xs text-creme/60">
+      Utilisez les flèches du clavier (← →) pour naviguer ou cliquez en dehors de l’image pour fermer
+    </div>
+  </div>
+
+  <script>
+    const triggers = Array.from(document.querySelectorAll('[data-lightbox-src]'));
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxFrame = document.getElementById('lightbox-frame');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxCounter = document.getElementById('lightbox-counter');
+    const btnClose = document.getElementById('lightbox-close');
+    const btnPrev = document.getElementById('lightbox-prev');
+    const btnNext = document.getElementById('lightbox-next');
+
+    let currentIndex = 0;
+
+    function openLightbox(index) {
+      if (!lightbox || !lightboxImg || !lightboxCaption || !lightboxCounter || !lightboxFrame) return;
+      currentIndex = (index + triggers.length) % triggers.length;
+      const el = triggers[currentIndex];
+      const src = el.getAttribute('data-lightbox-src') || '';
+      const caption = el.getAttribute('data-lightbox-caption') || '';
+      const bg = el.getAttribute('data-lightbox-bg') || 'dark';
+
+      lightboxImg.src = src;
+      lightboxImg.alt = caption;
+      lightboxCaption.textContent = caption;
+      lightboxCounter.textContent = `${currentIndex + 1} / ${triggers.length}`;
+
+      if (bg === 'light') {
+        lightboxFrame.classList.add('bg-creme', 'p-6');
+      } else {
+        lightboxFrame.classList.remove('bg-creme', 'p-6');
+      }
+
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      if (!lightbox) return;
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    triggers.forEach((trigger, idx) => {
+      trigger.addEventListener('click', () => openLightbox(idx));
+    });
+
+    btnClose?.addEventListener('click', closeLightbox);
+    btnPrev?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openLightbox(currentIndex - 1);
+    });
+    btnNext?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openLightbox(currentIndex + 1);
+    });
+
+    lightbox?.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target === lightboxFrame) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox?.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') openLightbox(currentIndex - 1);
+      if (e.key === 'ArrowRight') openLightbox(currentIndex + 1);
+    });
+  </script>
+</Layout>
